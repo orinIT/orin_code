@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orin – Shop bán code </title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Quicksand:wght@500;700&display=swap">
+<style>
+:root{--bg:#fff7ee;--card:#fff;--ink:#4b3a55;--mut:#9a88a3;--pk:#ff7aa8;--pk2:#ffe0ec;--lv:#d9ccff;--ol:#4b3a55;--dot:#f3dfcd;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);-webkit-text-size-adjust:100%}
+:root[data-theme="dark"]{--bg:#1c1530;--card:#2a2145;--ink:#f6ecff;--mut:#ae9dca;--pk2:#4a2a4f;--lv:#43386f;--ol:#8d76d6;--dot:#2c2349;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 2px,transparent 2px) 0 0/26px 26px;color:var(--ink);font:500 15px/1.6 Quicksand,system-ui,sans-serif;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pk);outline-offset:2px}
+h1,h2,h3,.logo,.seg button,.chips button,.go,.btn{font-family:"Baloo 2",Quicksand,sans-serif}
+.bar{position:sticky;top:10px;z-index:40;margin:10px auto 0;width:calc(100% - 24px);max-width:1100px;display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--ol);border-radius:99px;padding:7px 8px 7px 16px;box-shadow:0 4px 0 var(--ol)}
+.logo{font-weight:800;font-size:22px;margin-right:auto;white-space:nowrap}
+.bar nav{display:flex;gap:2px}
+.bar nav a{padding:4px 14px;border-radius:99px;font-weight:700}
+.bar nav a:hover{background:var(--pk2)}
+.ib{width:40px;height:40px;border-radius:50%;border:2px solid var(--ol);background:var(--card);font-size:18px;display:grid;place-items:center;flex:none;padding:0}
+.ib:hover{background:var(--pk2)}
+.btn,.go{background:var(--pk);color:#fff;border:2px solid var(--ol);border-radius:99px;padding:4px 20px;font-weight:800;white-space:nowrap;display:inline-block}
+.btn.alt,.go{background:var(--lv);color:var(--ink)}
+.btn:hover,.go:hover{box-shadow:0 3px 0 var(--ol);transform:translateY(-2px)}
+.btn:active,.go:active,.ib:active{transform:scale(.92)}
+#mn{display:none}
+section{max-width:1100px;margin:0 auto;padding:54px 16px 10px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;padding-top:44px}
+.hero h1{margin:0;font-size:clamp(32px,5.6vw,58px);line-height:1.1;font-weight:800}
+.hero h1 b,.gr{background:linear-gradient(90deg,#ff7aa8,#a78bfa,#4fb8e0,#ff7aa8);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:17px;color:var(--mut);margin:14px 0 20px;max-width:46ch}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats span{background:var(--card);border:2px solid var(--ol);border-radius:99px;padding:2px 14px;font-weight:700;font-size:14px}
+.art{position:relative;width:min(340px,78vw);aspect-ratio:1;margin:auto;border:3px solid var(--ol);border-radius:50%;background:linear-gradient(135deg,#ffd1e3,#d9ccff);box-shadow:0 6px 0 var(--ol);display:grid;place-items:center;font-size:clamp(100px,22vw,150px)}
+.art i{position:absolute;font-style:normal;font-size:30px;background:var(--card);border:3px solid var(--ol);border-radius:50%;width:60px;height:60px;display:grid;place-items:center}
+.sh{text-align:center;margin-bottom:26px}
+.sh span{display:inline-block;background:var(--lv);border:2px solid var(--ol);border-radius:99px;padding:0 16px;font-weight:700;font-size:13px}
+.sh h2{margin:8px 0 4px;font-size:clamp(26px,4.4vw,38px);line-height:1.2;font-weight:800}
+.sh p{margin:0;color:var(--mut)}
+.tools{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.sb{display:flex;align-items:center;gap:6px;background:var(--card);border:3px solid var(--ol);border-radius:99px;padding:0 14px;flex:0 1 320px;min-width:0}
+.sb input{flex:1;min-width:0;background:none;border:0;padding:6px 0}
+.sb input::placeholder{color:var(--mut)}
+.seg{display:inline-flex;gap:4px;background:var(--card);border:3px solid var(--ol);border-radius:99px;padding:3px}
+.seg button{background:none;border:0;border-radius:99px;padding:1px 14px;font-weight:700;color:var(--mut)}
+.seg button.on{background:var(--pk);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:4px 4px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:var(--card);border:2px solid var(--ol);border-radius:99px;padding:1px 14px;font-weight:600}
+.chips button small{opacity:.6;margin-left:4px}
+.chips button.on{background:var(--lv);box-shadow:0 3px 0 var(--ol);transform:translateY(-2px)}
+.meta{color:var(--mut);margin:0 4px 16px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(235px,100%),1fr));gap:26px 22px}
+.card{--r:0deg;position:relative;background:var(--card);border:3px solid var(--ol);border-radius:24px;padding:12px 12px 14px;box-shadow:0 5px 0 var(--ol);transform:rotate(var(--r));display:flex;flex-direction:column;gap:5px}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:70px;height:20px;margin-left:-35px;background:#ffd1e3cc;border-radius:4px;transform:rotate(-3deg);border:1px dashed #ff7aa8aa}
+.card:nth-child(3n+2)::before{background:#c9efe0cc;border-color:#3fb585aa}
+.card:nth-child(3n)::before{background:#d9ccffcc;border-color:#8d76d6aa}
+.th{position:relative;aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;font-size:56px;border:2px solid var(--ol);overflow:hidden}
+.sp{position:absolute;right:14px;bottom:8px;font-size:20px;color:#fff;text-shadow:0 0 6px #fff}
+.fv{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border-radius:50%;border:2px solid var(--ol);background:var(--card);color:var(--pk);font-size:18px;padding:0;line-height:1}
+.fv.on{background:var(--pk);color:#fff}
+.card h3{margin:6px 4px 0;font-size:19px;line-height:1.2}
+.card p{margin:0 4px;color:var(--mut);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tg{display:flex;flex-wrap:wrap;gap:5px;margin:2px 4px}
+.tg span{background:var(--pk2);border-radius:99px;padding:0 10px;font-size:12px;font-weight:700;color:var(--pk)}
+.ft{display:flex;align-items:center;justify-content:space-between;margin:6px 4px 0}
+.st{font-size:12px;color:#3fb585;font-weight:700}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 0;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:22px}
+.step{position:relative;background:var(--card);border:3px solid var(--ol);border-radius:26px;box-shadow:0 5px 0 var(--ol);padding:26px 20px 20px;text-align:center}
+.step em{position:absolute;top:-16px;left:50%;margin-left:-16px;width:32px;height:32px;border-radius:50%;background:var(--pk);color:#fff;border:3px solid var(--ol);font:800 15px/26px "Baloo 2",sans-serif;font-style:normal}
+.step div{font-size:52px}.step h3{margin:4px 0;font-size:20px}.step p{margin:0;color:var(--mut)}
+footer{margin-top:60px;border-top:3px dashed var(--ol);padding:30px 16px calc(100px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--mut)}
+footer nav{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;margin:10px 0;font-weight:700;color:var(--ink)}
+.modal{position:fixed;inset:0;z-index:60;background:#0008;display:none;place-items:center;padding:20px}
+.modal.open{display:grid}
+.box{width:min(420px,100%);background:var(--card);border:3px solid var(--ol);border-radius:28px;box-shadow:0 6px 0 var(--ol);padding:16px;text-align:center}
+.box .th{font-size:90px;margin-bottom:12px}.box h3{margin:0;font-size:24px}.box p{margin:6px 0 16px;color:var(--mut)}
+.acts{display:flex;gap:10px;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+#top{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:none}
+#top.on{display:grid}
+.tr{position:fixed;z-index:98;pointer-events:none;transform:translate(-50%,-50%);animation:trail .8s ease-out forwards}
+.pop{position:fixed;z-index:99;color:var(--pk);pointer-events:none;font-size:22px;transform:translate(-50%,0);animation:pop .9s ease-out forwards}
+.cur{position:fixed;left:0;top:0;z-index:97;pointer-events:none;width:28px;height:28px;margin:-14px 0 0 -14px;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--pk);opacity:0;transition:opacity .2s}
+.cur.on{opacity:.9}.cur::before{content:"♥";animation:beat 1s ease-in-out infinite}
+@keyframes trail{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + 28px)) scale(.3) rotate(80deg);opacity:0}}
+@keyframes pop{to{transform:translate(-50%,-70px) scale(1.6);opacity:0}}
+@keyframes beat{50%{transform:scale(1.2)}}
+@keyframes bob{to{transform:translateY(-8px)}}
+@keyframes shine{to{background-position:200% 0}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-5px) rotate(0)}.hero h1 b,.gr{animation:shine 4s linear infinite}.art i,.logo i{animation:bob 1.6s ease-in-out infinite alternate}.art i:nth-child(2){animation-delay:.4s}.art i:nth-child(3){animation-delay:.8s}.art i:nth-child(4){animation-delay:1.2s}}
+@media(max-width:860px){#mn{display:grid}.bar{position:sticky}.bar nav{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;background:var(--card);border:3px solid var(--ol);border-radius:24px;padding:8px;box-shadow:0 4px 0 var(--ol)}.bar.open nav{display:flex}.bar nav a{padding:6px 14px}.hero{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.cta,.stats{justify-content:center}}
+section{padding:72px 16px 10px}
+.hero{padding-top:56px;padding-bottom:24px;gap:36px}
+.hero h1{letter-spacing:-.5px}
+.hero p{font-size:18px;line-height:1.7}
+.art::before{content:"";position:absolute;inset:-20px;border:3px dashed var(--ol);border-radius:50%;opacity:.3;pointer-events:none}
+.sh{margin-bottom:34px}
+.row{align-items:center}
+.sb{padding:5px 16px}
+.seg button{padding:3px 16px}
+.chips{padding:6px 6px 14px}
+.meta{text-align:center;margin-bottom:24px}
+.grid{gap:36px 26px}
+.card{padding:14px 14px 16px}
+.card p{min-height:2.9em}
+.ft{margin-top:auto;padding-top:8px}
+.steps{gap:34px 26px}
+.step{padding:34px 22px 24px}
+#cach-dung::before{content:"✿  ✦  ♡  ✦  ✿";display:block;text-align:center;color:var(--pk);letter-spacing:8px;opacity:.7;margin-bottom:40px}
+footer{margin:90px auto 90px;width:calc(100% - 24px);max-width:1076px;background:var(--pk2);border:3px solid var(--ol);border-radius:32px;box-shadow:0 5px 0 var(--ol);padding:28px 16px}
+footer nav{margin:12px 0}
+@media(max-width:860px){.hero .art{margin-bottom:24px}section{padding-top:56px}.hero{gap:30px}}
+.art{padding:0;cursor:pointer}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.hint{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);background:var(--pk);color:#fff;border:3px solid var(--ol);border-radius:99px;padding:0 14px;font:800 14px "Baloo 2",sans-serif;text-decoration:none;white-space:nowrap}
+.av.sm{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--ol);vertical-align:middle}
+.pf{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--ol);margin:0 auto 8px;display:block}
+.cl{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.cl a,.cl div{display:flex;align-items:center;gap:12px;text-align:left;background:var(--bg);border:2px solid var(--ol);border-radius:16px;padding:6px 14px}
+.cl b{display:block;line-height:1.3}.cl small{color:var(--mut)}
+@media(max-width:480px){.btn.d span{display:none}.logo{font-size:20px}}
+@media(hover:none){.go,.seg button,.chips button,.btn{min-height:38px}}
+.th .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art i .im{display:block}
+.step div .im{display:block;width:96px;height:96px;margin:0 auto 8px;object-fit:cover;border-radius:22px;border:2px solid var(--ol)}
+.cl .im{width:36px;height:36px;object-fit:cover;border-radius:10px;display:block}
+.art i .im{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.art video.av{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.box .th .pv{object-fit:contain;background:#000}
+.box audio{width:100%;margin-bottom:14px}
+.ib[hidden]{display:none}
+.box{max-height:calc(100vh - 40px);overflow:auto}
+.ib.on{background:var(--pk);color:#fff}
+.box.wide{width:min(640px,100%)}
+.box .th.vd{aspect-ratio:auto;min-height:180px;background:#000!important}
+.box .th.vd .pv{position:static;width:100%;height:auto;max-height:60vh;display:block}
+.mus{position:absolute;top:calc(100% + 10px);right:0;z-index:45;width:min(320px,100%);display:flex;flex-direction:column;gap:10px;background:var(--card);border:3px solid var(--ol);border-radius:24px;padding:14px;box-shadow:0 4px 0 var(--ol)}
+.mus[hidden]{display:none}
+#mnow{text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mc{display:flex;justify-content:center;gap:8px}
+.ib:disabled{opacity:.4;cursor:default}
+.ml{display:flex;flex-direction:column;gap:6px;max-height:min(240px,40vh);overflow:auto}
+.ml button{flex:none;text-align:left;background:var(--bg);border:2px solid var(--ol);border-radius:14px;padding:4px 12px;font-weight:700;overflow-wrap:anywhere}
+.ml button.on{background:var(--pk);color:#fff}
+.ml p{margin:0;text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){#bgm.on{animation:beat 1s ease-in-out infinite}}
+@media(max-width:370px){.bar{gap:4px;padding-left:10px}.ib{width:34px;height:34px;font-size:16px}.logo{font-size:18px}.btn.d{padding:2px 10px}}
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="logo" href="#top0"><img class="av sm" alt="" src=""> Orin </a>
+  <nav id="nav"><a href="#kham-pha">Khám phá</a><a href="#cach-dung">Cách lấy file</a></nav>
+  <button class="ib" id="bgm" aria-label="Mở bảng nhạc" aria-expanded="false" aria-controls="mus">🎵</button>
+  <button class="ib" id="theme" aria-label="Đổi giao diện">🌙</button>
+  <button class="btn d" id="ct">💌<span> Liên hệ</span></button>
+  <button class="ib" id="mn" aria-label="Mở menu">☰</button>
+  <div class="mus" id="mus" hidden>
+    <b id="mnow">Chưa có bài nhạc</b>
+    <div class="mc"><button class="ib" id="mprev" aria-label="Bài trước">⏮️</button><button class="ib" id="mplay" aria-label="Phát">▶️</button><button class="ib" id="mnext" aria-label="Bài tiếp">⏭️</button><button class="ib on" id="mrand" aria-label="Phát ngẫu nhiên" aria-pressed="true">🔀</button></div>
+    <div class="ml" id="mlist"></div>
+  </div>
+</header>
+
+<section class="hero" id="top0">
+  <div>
+    <h1>Gửi<b> sự vui vẻ </b> bằng những món quà nhỏ xinh và trò chơi</h1>
+    <p>Lựa chọn những món quà và trò chơi bạn yêu thích.</p>
+    <div class="cta"><a class="btn" href="#kham-pha">Khám phá ngay ✿</a></div>
+    <div class="stats"><span id="sl">🎁 Món quà</span><span>💸 Miễn phí</span><span>📱 Mọi thiết bị</span></div>
+  </div>
+  <button class="art" id="avb" aria-label="Xem thông tin liên hệ"><img class="av" alt="Ảnh đại diện" src=""><i style="left:2%;top:14%">💌</i><i style="right:0;top:6%">🎂</i><i style="left:6%;bottom:8%">🎄</i><i style="right:4%;bottom:12%">💍</i><u class="hint">💌 Bấm vào mình nhé</u></button>
+</section>
+
+<section id="kham-pha">
+  <div class="sh"><span>✿ Khám phá</span><h2>Chọn loại code <b class="gr">bạn muốn</b> nhất</h2><p>Lọc theo thể loại, lưu món yêu thích bằng nút ♡</p></div>
+  <div class="tools">
+    <div class="row"><label class="sb"><span>🔍</span><input id="q" placeholder="Tìm quà… (bấm /)" aria-label="Tìm kiếm"></label>
+    <div class="seg" id="seg"><button class="on" data-s="all">Tất cả</button><button data-s="web">🌐 Web</button><button data-s="app">🎮 App/Game</button></div></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="meta" id="meta"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="cach-dung">
+  <div class="sh"><span>✿ Cách lấy file</span><h2>Lấy món quà chỉ với 3 bước</h2><p>Dễ như gửi một tin nhắn</p></div>
+  <div class="steps">
+    <div class="step"><em>1</em><div>🎁</div><h3>Chọn món quà</h3><p>Duyệt thư viện và chọn món quà bạn thích.</p></div>
+    <div class="step"><em>2</em><div>👆</div><h3>Bấm vào thông tin liên hệ</h3><p>Bấm vào ảnh đại diện để xem các kênh liên hệ.</p></div>
+    <div class="step"><em>3</em><div>💌</div><h3>Nhắn cho người đó</h3><p>Nhắn tên món quà bạn đã chọn để nhận file.</p></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="margin:0"><img class="av sm" alt="" src=""> Lovely</div>
+  <nav><a href="#kham-pha">Khám phá</a><a href="#cach-dung">Cách lấy file</a></nav>
+  <div>© 2026 kito · Làm bằng cả trái tim ♥</div>
+</footer>
+
+<a class="ib" id="top" href="#top0" aria-label="Lên đầu trang">⬆️</a>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="box" id="box"></div></div>
+
+<script>
+/* ================= DANH SÁCH NHẠC NỀN =================
+   Điền file:"bai1.mp3" (file nằm cạnh index.html)
+   hoặc file:"https://ten-trang.com/bai1.mp3" (link thẳng tới file).
+   ten = tên hiện trong bảng chọn nhạc. Bài trống file sẽ bị ẩn.
+   Thêm bài: chép một dòng rồi dán xuống dưới.
+   ====================================================== */
+var NHAC=[
+  {ten:"Bài 1", file:"bai1.mp3"},   // vd: "bai1.mp3"
+  {ten:"Bài 2", file:"bai2.mp3"},   // vd: "bai2.mp3"
+  {ten:"Bài 3", file:""},
+  {ten:"Bài 4", file:""},
+  {ten:"Bài 5", file:""},
+  {ten:"Bài 6", file:""},
+  {ten:"Bài 7", file:""},
+  {ten:"Bài 8", file:""},
+  {ten:"Bài 9", file:""},
+  {ten:"Bài 10", file:""},
+];
+
+/* ========= DÁN ẢNH / VIDEO / NHẠC CỦA BẠN VÀO ĐÂY =========
+   Giữa hai dấu "" điền một trong hai kiểu:
+     1) tên file nằm cạnh index.html: "cay-thong.jpg"
+     2) link trỏ thẳng tới file: "https://ten-trang.com/anh.jpg"
+   Ô ảnh cũng nhận video (.mp4, .webm), video sẽ tự phát không tiếng.
+   Đường dẫn dùng dấu / (không dùng \).
+   Ô nào để trống "" thì vẫn hiện biểu tượng cũ. */
+var ANH={
+  daidien:"https://cdn.phototourl.com/member/2026-11-30-38bbc086-b311-404c-b384-06e8bec7b547.jpg",  // ảnh đại diện
+  vong:[       // 4 vòng tròn nhỏ quanh ảnh đại diện
+    "",  // 💌
+    "",  // 🎂
+    "",  // 🎄
+    "",  // 💍
+  ],
+  buoc:[       // 3 bước lấy file
+    "",  // 🎁 bước 1
+    "",  // 👆 bước 2
+    "",  // 💌 bước 3
+  ],
+  lienhe:[     // biểu tượng liên hệ
+    "",  // 💬 Zalo
+    "",  // 📧 Email
+    "",  // 🎵 TikTok
+    "",  // 📘 Facebook
+  ]
+};
+/* ================================================= */
+/* ================= DANH MỤC =================
+   Mỗi dòng là một danh mục:  ["tên-gốc","tên hiện trên nút","on/off"]
+   - "on"  = hiện danh mục và các sản phẩm của nó.
+   - "off" = ẨN danh mục, kéo theo ẨN TẤT CẢ sản phẩm thuộc danh mục đó
+             (dù sản phẩm đang để hien:"on").
+   - "tên-gốc" phải GIỐNG HỆT chữ bạn ghi trong c:[...] của sản phẩm
+     (không phân biệt hoa/thường).
+   - Muốn thêm danh mục mới: chép một dòng, dán xuống cuối, đổi tên
+     rồi nhớ có dấu phẩy ở cuối dòng.
+       vd: ["Học tập","📚 Học tập","on"],
+   - Muốn xóa danh mục: xóa dòng đó đi.
+   - Hai mục đầu ("all" và "fav") là mục có sẵn, đừng xóa.
+   - Nếu sản phẩm ghi một danh mục chưa có trong danh sách này,
+     web vẫn tự thêm nút cho danh mục đó (luôn hiện).
+   - Sản phẩm thuộc nhiều danh mục: chỉ cần MỘT danh mục "off" là
+     sản phẩm đó bị ẩn.
+   ============================================ */
+var CH=[
+  ["all","Tất cả"],
+  ["fav","♥ Yêu thích"],
+  ["Game","🎮 Game","on"],
+  ["Chúc dịp lễ","💖 Chúc dịp lễ","on"],
+  ["Tình yêu","💕 Tình yêu","on"],
+  ["Cặp đôi","👫 Cặp đôi","off"],
+  ["Thiệp","💌 Thiệp","on"],
+  ["Sinh nhật","🎂 Sinh nhật","off"],
+  ["Ghép code","🧩 Ghép code","on"],
+  ["Code ghép","🔗 Code ghép","off"],
+  ["App","📱 App","off"],
+  ["Tool","🛠️ Tool","off"],
+  ["Khác","✨ Khác","off"]
+];
+/* ================= DANH SÁCH SẢN PHẨM =================
+   Mỗi sản phẩm là một khối. Chỉ cần điền vào giữa hai dấu "".
+     anh   : ảnh hiện trong khung (đẹp nhất là tỉ lệ 4:3, vd 800x600)
+     video : video demo, phát khi bấm "Mở"
+   Nhận 2 kiểu:  file cạnh index.html ->  "sp1.jpg"
+                 link thẳng tới file ->  "https://ten-trang.com/sp1.mp4"
+   hien   : "on" = hiện sản phẩm, "off" = ẩn sản phẩm (không ghi thì mặc định hiện).
+   c = danh mục (có thể ghi nhiều): c:["Game","Cặp đôi"]
+       Tên danh mục lấy từ mục DANH MỤC ở phía trên, hoặc tự đặt tên mới.
+   k = "web" hoặc "app"
+   Mỗi danh mục có sẵn 10 sản phẩm (tổng 110). Muốn ẩn cái nào thì đổi
+   hien:"on" thành hien:"off".
+   Muốn thêm sản phẩm mới: chép một khối, dán xuống cuối,
+   nhớ có dấu phẩy giữa hai khối.
+   ======================================================= */
+var IT=[
+/* ---------- GAME 1 ---------- */
+{
+  t:"Bắn thây ma /30🐟",
+  d:"Sinh Tồn Đại Chiến là game bắn zombie nhìn từ trên xuống, chơi trên điện thoại hoặc máy tính. Bạn điều khiển một nhân vật tròn cầm súng, sống sót qua các đợt zombie ngày càng đông và nhanh để đạt điểm cao nhất.",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-42da12c9-a43b-43ff-808c-5eedbb52e086.png",     // ảnh trong khung, vd: "game1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- GAME 2 ---------- */
+{
+  t:"Lạc khỏi quỹ đạo /20🐟",
+  d:"Quỹ Đạo – Sao Chổi Lữ Hành là game một nút bấm chơi trên điện thoại và máy tính. Bạn là một sao chổi đang xoay quanh một hành tinh, và nhiệm vụ là bay từ hành tinh này sang hành tinh khác càng xa càng tốt.",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-2221f759-8e12-4fbf-9e73-14c99b75a243.png",     // ảnh trong khung, vd: "game2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- GAME 3 ---------- */
+{
+  t:"Game 3",
+  d:"Mô tả Game 3",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- GAME 4 ---------- */
+{
+  t:"Game 4",
+  d:"Mô tả Game 4",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- GAME 5 ---------- */
+{
+  t:"Game 5",
+  d:"Mô tả Game 5",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- GAME 6 ---------- */
+{
+  t:"Game 6",
+  d:"Mô tả Game 6",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- GAME 7 ---------- */
+{
+  t:"Game 7",
+  d:"Mô tả Game 7",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- GAME 8 ---------- */
+{
+  t:"Game 8",
+  d:"Mô tả Game 8",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- GAME 9 ---------- */
+{
+  t:"Game 9",
+  d:"Mô tả Game 9",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- GAME 10 ---------- */
+{
+  t:"Game 10",
+  d:"Mô tả Game 10",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "game10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "game10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "game10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Game"], k:"app", e:"🎮", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- TRÁI TIM 1 ---------- */
+{
+  t:"Ngày phụ nữ Việt Nam",
+  d:"Chúc mừng ngày phụ nữ Việt Nam 20/11",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-3a14e06b-4e0c-4db6-b6b0-14495dd987aa.png",     // ảnh trong khung, vd: "traitim1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- TRÁI TIM 2 ---------- */
+{
+  t:"Trái tim 2",
+  d:"Mô tả Trái tim 2",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- TRÁI TIM 3 ---------- */
+{
+  t:"Trái tim 3",
+  d:"Mô tả Trái tim 3",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- TRÁI TIM 4 ---------- */
+{
+  t:"Trái tim 4",
+  d:"Mô tả Trái tim 4",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- TRÁI TIM 5 ---------- */
+{
+  t:"Trái tim 5",
+  d:"Mô tả Trái tim 5",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- TRÁI TIM 6 ---------- */
+{
+  t:"Trái tim 6",
+  d:"Mô tả Trái tim 6",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- TRÁI TIM 7 ---------- */
+{
+  t:"Trái tim 7",
+  d:"Mô tả Trái tim 7",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- TRÁI TIM 8 ---------- */
+{
+  t:"Trái tim 8",
+  d:"Mô tả Trái tim 8",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- TRÁI TIM 9 ---------- */
+{
+  t:"Trái tim 9",
+  d:"Mô tả Trái tim 9",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- TRÁI TIM 10 ---------- */
+{
+  t:"Trái tim 10",
+  d:"Mô tả Trái tim 10",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "traitim10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "traitim10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "traitim10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Chúc dịp lễ"], k:"web", e:"💖", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- TÌNH YÊU 1 ---------- */
+{
+  t:"Tình yêu 1",
+  d:"Không gian tình yêu",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-c70a84fb-2721-44cd-9c4b-835484abc9a4.png",     // ảnh trong khung, vd: "tinhyeu1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- TÌNH YÊU 2 ---------- */
+{
+  t:"Tình yêu 2",
+  d:"Mô tả Tình yêu 2",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- TÌNH YÊU 3 ---------- */
+{
+  t:"Tình yêu 3",
+  d:"Mô tả Tình yêu 3",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- TÌNH YÊU 4 ---------- */
+{
+  t:"Tình yêu 4",
+  d:"Mô tả Tình yêu 4",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- TÌNH YÊU 5 ---------- */
+{
+  t:"Tình yêu 5",
+  d:"Mô tả Tình yêu 5",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- TÌNH YÊU 6 ---------- */
+{
+  t:"Tình yêu 6",
+  d:"Mô tả Tình yêu 6",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- TÌNH YÊU 7 ---------- */
+{
+  t:"Tình yêu 7",
+  d:"Mô tả Tình yêu 7",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- TÌNH YÊU 8 ---------- */
+{
+  t:"Tình yêu 8",
+  d:"Mô tả Tình yêu 8",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- TÌNH YÊU 9 ---------- */
+{
+  t:"Tình yêu 9",
+  d:"Mô tả Tình yêu 9",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- TÌNH YÊU 10 ---------- */
+{
+  t:"Tình yêu 10",
+  d:"Mô tả Tình yêu 10",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tinhyeu10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tinhyeu10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tinhyeu10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tình yêu"], k:"web", e:"💕", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- CẶP ĐÔI 1 ---------- */
+{
+  t:"Cặp đôi 1",
+  d:"Mô tả Cặp đôi 1",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- CẶP ĐÔI 2 ---------- */
+{
+  t:"Cặp đôi 2",
+  d:"Mô tả Cặp đôi 2",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- CẶP ĐÔI 3 ---------- */
+{
+  t:"Cặp đôi 3",
+  d:"Mô tả Cặp đôi 3",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- CẶP ĐÔI 4 ---------- */
+{
+  t:"Cặp đôi 4",
+  d:"Mô tả Cặp đôi 4",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- CẶP ĐÔI 5 ---------- */
+{
+  t:"Cặp đôi 5",
+  d:"Mô tả Cặp đôi 5",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- CẶP ĐÔI 6 ---------- */
+{
+  t:"Cặp đôi 6",
+  d:"Mô tả Cặp đôi 6",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- CẶP ĐÔI 7 ---------- */
+{
+  t:"Cặp đôi 7",
+  d:"Mô tả Cặp đôi 7",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- CẶP ĐÔI 8 ---------- */
+{
+  t:"Cặp đôi 8",
+  d:"Mô tả Cặp đôi 8",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- CẶP ĐÔI 9 ---------- */
+{
+  t:"Cặp đôi 9",
+  d:"Mô tả Cặp đôi 9",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- CẶP ĐÔI 10 ---------- */
+{
+  t:"Cặp đôi 10",
+  d:"Mô tả Cặp đôi 10",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "capdoi10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "capdoi10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "capdoi10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Cặp đôi"], k:"web", e:"👫", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- THIỆP 1 ---------- */
+{
+  t:"Hộp quà",
+  d:"1 hộp quà khi mở ra sẽ có lời chúc của bạn dành cho đối phương",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-caf4db0e-49e8-4039-a8b3-93d7814fd369.png",     // ảnh trong khung, vd: "thiep1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"🎁", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- THIỆP 2 ---------- */
+{
+  t:"Lễ đường",
+  d:"Dành cho những dịp quan trọng nhất và cho người quan trọng nhất với bản thân",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-3d325c39-f30b-48e9-922f-e3f841faa26b.png",     // ảnh trong khung, vd: "thiep2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- THIỆP 3 ---------- */
+{
+  t:"Thiệp 3",
+  d:"Mô tả Thiệp 3",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- THIỆP 4 ---------- */
+{
+  t:"Thiệp 4",
+  d:"Mô tả Thiệp 4",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- THIỆP 5 ---------- */
+{
+  t:"Thiệp 5",
+  d:"Mô tả Thiệp 5",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- THIỆP 6 ---------- */
+{
+  t:"Thiệp 6",
+  d:"Mô tả Thiệp 6",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- THIỆP 7 ---------- */
+{
+  t:"Thiệp 7",
+  d:"Mô tả Thiệp 7",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- THIỆP 8 ---------- */
+{
+  t:"Thiệp 8",
+  d:"Mô tả Thiệp 8",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- THIỆP 9 ---------- */
+{
+  t:"Thiệp 9",
+  d:"Mô tả Thiệp 9",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- THIỆP 10 ---------- */
+{
+  t:"Thiệp 10",
+  d:"Mô tả Thiệp 10",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "thiep10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "thiep10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "thiep10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Thiệp"], k:"web", e:"💌", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- SINH NHẬT 1 ---------- */
+{
+  t:"Sinh nhật 1",
+  d:"Mô tả Sinh nhật 1",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- SINH NHẬT 2 ---------- */
+{
+  t:"Sinh nhật 2",
+  d:"Mô tả Sinh nhật 2",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- SINH NHẬT 3 ---------- */
+{
+  t:"Sinh nhật 3",
+  d:"Mô tả Sinh nhật 3",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- SINH NHẬT 4 ---------- */
+{
+  t:"Sinh nhật 4",
+  d:"Mô tả Sinh nhật 4",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- SINH NHẬT 5 ---------- */
+{
+  t:"Sinh nhật 5",
+  d:"Mô tả Sinh nhật 5",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- SINH NHẬT 6 ---------- */
+{
+  t:"Sinh nhật 6",
+  d:"Mô tả Sinh nhật 6",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- SINH NHẬT 7 ---------- */
+{
+  t:"Sinh nhật 7",
+  d:"Mô tả Sinh nhật 7",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- SINH NHẬT 8 ---------- */
+{
+  t:"Sinh nhật 8",
+  d:"Mô tả Sinh nhật 8",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- SINH NHẬT 9 ---------- */
+{
+  t:"Sinh nhật 9",
+  d:"Mô tả Sinh nhật 9",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- SINH NHẬT 10 ---------- */
+{
+  t:"Sinh nhật 10",
+  d:"Mô tả Sinh nhật 10",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "sinhnhat10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "sinhnhat10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "sinhnhat10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Sinh nhật"], k:"web", e:"🎂", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- GHÉP CODE 1 ---------- */
+{
+  t:"Hộp cầu tuyết",
+  d:"Lắc mạnh sẽ có bất ngờ",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-277b7c14-2be9-4543-a258-f336cdcdff10.png",     // ảnh trong khung, vd: "ghepcode1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- GHÉP CODE 2 ---------- */
+{
+  t:"Nở hoa",
+  d:"Bấm vào để hoa nở ",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-4e26b674-d33a-4394-9aa9-94b7c2f5e307.png",     // ảnh trong khung, vd: "ghepcode2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- GHÉP CODE 3 ---------- */
+{
+  t:"Hộp nhạc",
+  d:"Lên giây cót để nghe nhạc",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"https://cdn.phototourl.com/member/2026-12-02-162adb85-fb8e-4aa1-bd1c-2ec2a3059fd1.png",     // ảnh trong khung, vd: "ghepcode3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- GHÉP CODE 4 ---------- */
+{
+  t:"Pháo hoa",
+  d:"Bấm vào để bắn pháo hoa và hiện lên những lời ngọt ngào dành cho đối phương",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- GHÉP CODE 5 ---------- */
+{
+  t:"Thả đèn trời",
+  d:"Cũng gửi gắm những lời hứa, lời chúc tốt đẹp nhất",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- GHÉP CODE 6 ---------- */
+{
+  t:"Ghép code 6",
+  d:"Mô tả Ghép code 6",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- GHÉP CODE 7 ---------- */
+{
+  t:"Ghép code 7",
+  d:"Mô tả Ghép code 7",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- GHÉP CODE 8 ---------- */
+{
+  t:"Ghép code 8",
+  d:"Mô tả Ghép code 8",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- GHÉP CODE 9 ---------- */
+{
+  t:"Ghép code 9",
+  d:"Mô tả Ghép code 9",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- GHÉP CODE 10 ---------- */
+{
+  t:"Ghép code 10",
+  d:"Mô tả Ghép code 10",
+  hien:"off",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "ghepcode10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "ghepcode10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "ghepcode10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Ghép code"], k:"web", e:"🧩", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- APP 1 ---------- */
+{
+  t:"App 1",
+  d:"Mô tả App 1",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- APP 2 ---------- */
+{
+  t:"App 2",
+  d:"Mô tả App 2",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- APP 3 ---------- */
+{
+  t:"App 3",
+  d:"Mô tả App 3",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- APP 4 ---------- */
+{
+  t:"App 4",
+  d:"Mô tả App 4",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- APP 5 ---------- */
+{
+  t:"App 5",
+  d:"Mô tả App 5",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- APP 6 ---------- */
+{
+  t:"App 6",
+  d:"Mô tả App 6",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- APP 7 ---------- */
+{
+  t:"App 7",
+  d:"Mô tả App 7",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- APP 8 ---------- */
+{
+  t:"App 8",
+  d:"Mô tả App 8",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- APP 9 ---------- */
+{
+  t:"App 9",
+  d:"Mô tả App 9",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- APP 10 ---------- */
+{
+  t:"App 10",
+  d:"Mô tả App 10",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "app10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "app10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "app10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["App"], k:"app", e:"📱", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- TOOL 1 ---------- */
+{
+  t:"Tool 1",
+  d:"Mô tả Tool 1",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- TOOL 2 ---------- */
+{
+  t:"Tool 2",
+  d:"Mô tả Tool 2",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- TOOL 3 ---------- */
+{
+  t:"Tool 3",
+  d:"Mô tả Tool 3",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- TOOL 4 ---------- */
+{
+  t:"Tool 4",
+  d:"Mô tả Tool 4",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- TOOL 5 ---------- */
+{
+  t:"Tool 5",
+  d:"Mô tả Tool 5",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- TOOL 6 ---------- */
+{
+  t:"Tool 6",
+  d:"Mô tả Tool 6",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- TOOL 7 ---------- */
+{
+  t:"Tool 7",
+  d:"Mô tả Tool 7",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- TOOL 8 ---------- */
+{
+  t:"Tool 8",
+  d:"Mô tả Tool 8",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- TOOL 9 ---------- */
+{
+  t:"Tool 9",
+  d:"Mô tả Tool 9",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- TOOL 10 ---------- */
+{
+  t:"Tool 10",
+  d:"Mô tả Tool 10",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "tool10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "tool10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "tool10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Tool"], k:"app", e:"🛠️", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- KHÁC 1 ---------- */
+{
+  t:"Khác 1",
+  d:"Mô tả Khác 1",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- KHÁC 2 ---------- */
+{
+  t:"Khác 2",
+  d:"Mô tả Khác 2",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- KHÁC 3 ---------- */
+{
+  t:"Khác 3",
+  d:"Mô tả Khác 3",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- KHÁC 4 ---------- */
+{
+  t:"Khác 4",
+  d:"Mô tả Khác 4",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- KHÁC 5 ---------- */
+{
+  t:"Khác 5",
+  d:"Mô tả Khác 5",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- KHÁC 6 ---------- */
+{
+  t:"Khác 6",
+  d:"Mô tả Khác 6",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- KHÁC 7 ---------- */
+{
+  t:"Khác 7",
+  d:"Mô tả Khác 7",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- KHÁC 8 ---------- */
+{
+  t:"Khác 8",
+  d:"Mô tả Khác 8",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- KHÁC 9 ---------- */
+{
+  t:"Khác 9",
+  d:"Mô tả Khác 9",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- KHÁC 10 ---------- */
+{
+  t:"Khác 10",
+  d:"Mô tả Khác 10",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "khac10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "khac10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "khac10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Khác"], k:"web", e:"✨", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+},
+/* ---------- CODE GHÉP 1 ---------- */
+{
+  t:"Code ghép 1",
+  d:"Mô tả Code ghép 1",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep1.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep1.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep1.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#c9f0dc,#9fe0c2)"
+},
+/* ---------- CODE GHÉP 2 ---------- */
+{
+  t:"Code ghép 2",
+  d:"Mô tả Code ghép 2",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep2.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep2.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep2.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#d9ccff,#b9d4ff)"
+},
+/* ---------- CODE GHÉP 3 ---------- */
+{
+  t:"Code ghép 3",
+  d:"Mô tả Code ghép 3",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep3.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep3.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep3.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#ddf3b8,#b5e6a0)"
+},
+/* ---------- CODE GHÉP 4 ---------- */
+{
+  t:"Code ghép 4",
+  d:"Mô tả Code ghép 4",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep4.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep4.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep4.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#fff0b0,#ffd9a0)"
+},
+/* ---------- CODE GHÉP 5 ---------- */
+{
+  t:"Code ghép 5",
+  d:"Mô tả Code ghép 5",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep5.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep5.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep5.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#ffd1e3,#ffc2c2)"
+},
+/* ---------- CODE GHÉP 6 ---------- */
+{
+  t:"Code ghép 6",
+  d:"Mô tả Code ghép 6",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep6.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep6.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep6.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#c8c0ff,#ffc4e6)"
+},
+/* ---------- CODE GHÉP 7 ---------- */
+{
+  t:"Code ghép 7",
+  d:"Mô tả Code ghép 7",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep7.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep7.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep7.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#ffc2d4,#ffa8c0)"
+},
+/* ---------- CODE GHÉP 8 ---------- */
+{
+  t:"Code ghép 8",
+  d:"Mô tả Code ghép 8",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep8.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep8.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep8.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#bfe6ff,#d2d8ff)"
+},
+/* ---------- CODE GHÉP 9 ---------- */
+{
+  t:"Code ghép 9",
+  d:"Mô tả Code ghép 9",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep9.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep9.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep9.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#ffd8ee,#e6d0ff)"
+},
+/* ---------- CODE GHÉP 10 ---------- */
+{
+  t:"Code ghép 10",
+  d:"Mô tả Code ghép 10",
+  hien:"on",   // "on" = hiện, "off" = ẩn sản phẩm này
+  anh:"",     // ảnh trong khung, vd: "codeghep10.jpg"
+  video:"",   // video demo khi bấm Mở, vd: "codeghep10.mp4"
+  nhac:"",    // nhạc (không bắt buộc), vd: "codeghep10.mp3"
+  link:"",    // link nút "Mở thôi!" (không bắt buộc)
+  c:["Code ghép"], k:"web", e:"🔗", g:"linear-gradient(135deg,#c4ecff,#c9f0dc)"
+}
+];
+var $=function(i){return document.getElementById(i)};
+/* có ảnh thì hiện ảnh, không có hoặc ảnh lỗi thì hiện biểu tượng cũ */
+function isVid(u){return /^data:video|\.(mp4|webm|ogv|mov|m4v)([?#]|$)/i.test(u)}
+function ic(src,e){
+  if(!src)return e;
+  var a=' class="im" src="'+esc(src)+'" data-e="'+e+'"';
+  return isVid(src)?'<video'+a+' autoplay muted loop playsinline></video>':'<img alt=""'+a+'>';
+}
+/* video trong khung luôn tắt tiếng để trình duyệt cho tự phát */
+function playMuted(){document.querySelectorAll("video[muted]").forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){})})}
+document.addEventListener("error",function(ev){
+  var m=ev.target;if(!m.dataset)return;
+  if(m.dataset.n){toast("Không mở được file nhạc");m.remove();return}
+  if(!m.dataset.e)return;
+  if(m.controls)toast("Không mở được video");
+  var th=m.closest(".th"),sp=th&&th.querySelector(".sp");if(sp)sp.hidden=false;
+  m.replaceWith(document.createTextNode(m.dataset.e));
+},true);
+var st={seg:"all",cat:"all",q:""},fav=[],R=document.documentElement;
+try{fav=JSON.parse(localStorage.getItem("lv-fav")||"[]")}catch(e){}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function catOn(name){
+  for(var k=0;k<CH.length;k++){if(CH[k][0]!=="all"&&CH[k][0]!=="fav"&&String(CH[k][0]).trim().toLowerCase()===String(name).trim().toLowerCase())return String(CH[k][2]==null?"on":CH[k][2]).trim().toLowerCase()!=="off"}
+  return true;
+}
+function has(i){return String(i.hien==null?"on":i.hien).trim().toLowerCase()!=="off"&&i.c.every(catOn)}
+function low(x){return String(x).trim().toLowerCase()}
+function hasCat(i,cat){return i.c.some(function(x){return low(x)===low(cat)})}
+/* danh sách nút = danh mục khai báo + danh mục lạ do sản phẩm tự ghi */
+function allCats(){
+  var L=CH.filter(function(c){return c[0]==="all"||c[0]==="fav"||catOn(c[0])});
+  IT.forEach(function(i){if(!has(i))return;i.c.forEach(function(x){if(!CH.some(function(c){return low(c[0])===low(x)})&&!L.some(function(c){return low(c[0])===low(x)}))L.push([x,x])})});
+  return L;
+}
+function ok(i,n,cat){
+  if(!has(i))return false;
+  if(st.seg!=="all"&&i.k!==st.seg)return false;
+  if(cat==="fav"&&fav.indexOf(n)<0)return false;
+  if(cat!=="all"&&cat!=="fav"&&!hasCat(i,cat))return false;
+  var q=st.q.trim().toLowerCase();return !q||(i.t+" "+i.d+" "+i.c.join(" ")).toLowerCase().indexOf(q)>=0;
+}
+function count(cat){return IT.filter(function(i,n){return ok(i,n,cat)}).length}
+function render(){
+  $("chips").innerHTML=allCats().map(function(c){return '<button data-c="'+esc(c[0])+'" class="'+(st.cat===c[0]?"on":"")+'">'+c[1]+'<small>'+count(c[0])+'</small></button>'}).join("");
+  var L=[];IT.forEach(function(i,n){if(ok(i,n,st.cat))L.push(n)});
+  $("meta").textContent=L.length?"Có "+L.length+" món quà dành cho bạn ✿":"";
+  $("grid").innerHTML=L.length?L.map(function(n,x){var i=IT[n],on=fav.indexOf(n)>=0;
+    return '<article class="card" style="--r:'+(x%2?.8:-.8)+'deg"><div class="th" style="background:'+i.g+'"><button class="fv'+(on?" on":"")+'" data-f="'+n+'" aria-pressed="'+on+'" aria-label="Yêu thích">'+(on?"♥":"♡")+'</button><span>'+ic(i.anh,i.e)+'</span><span class="sp"'+(i.anh?' hidden':'')+'>✦</span></div><h3>'+esc(i.t)+'</h3><p>'+esc(i.d)+'</p><div class="tg">'+i.c.map(function(t){return '<span>#'+esc(t)+'</span>'}).join("")+'</div><div class="ft"><span class="st">● online</span><button class="go" data-o="'+n+'">Mở ✿</button></div></article>'}).join(""):'<div class="empty">(つ﹏⊂) Chưa có món nào ở đây. Thử từ khóa hoặc mục khác nhé!</div>';
+  playMuted();
+}
+var tm;function toast(s){var t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("on")},1800)}
+function closeM(){$("modal").classList.remove("open");$("box").innerHTML="";bgResume()}
+/* ===== NHẠC NỀN: tự phát ngẫu nhiên, tạm dừng khi mở món có tiếng ===== */
+var SONGS=NHAC.filter(function(x){return x.file&&x.file.trim()});
+var bg=new Audio(),bai=-1,bad={},hist=[],shuffle=true;
+var wanted=false,waiting=false,held=false; /* muốn phát / bị trình duyệt chặn / đang nhường cho video */
+function songName(n){return SONGS[n].ten||SONGS[n].file.split("/").pop()}
+function good(){return SONGS.map(function(x,n){return n}).filter(function(n){return !bad[n]})}
+function pick(step){
+  var g=good();if(!g.length)return -1;
+  if(shuffle){var o=g.filter(function(n){return n!==bai});if(!o.length)return g[0];return o[Math.random()*o.length|0]}
+  for(var k=1;k<=SONGS.length;k++){var n=((bai+step*k)%SONGS.length+SONGS.length)%SONGS.length;if(!bad[n])return n}
+  return -1;
+}
+function load(n){
+  bai=n;bg.src=SONGS[n].file;$("mnow").textContent="♫ "+songName(n);
+  [].forEach.call($("mlist").children,function(b,k){b.classList.toggle("on",k===n)});
+}
+function play(){
+  wanted=true;if(bai<0||held)return;
+  var p=bg.play();
+  if(p)p.catch(function(e){if(e.name==="NotAllowedError"){waiting=true;toast("Chạm vào trang để bật nhạc ♫")}});
+}
+function pause(){wanted=waiting=false;bg.pause()}
+function go(step){
+  var n;
+  if(step<0&&shuffle&&hist.length)n=hist.pop();
+  else{n=pick(step);if(step>0&&bai>=0&&n!==bai)hist.push(bai)}
+  if(n<0)return;load(n);play();
+}
+function bgUI(){var on=!bg.paused;$("bgm").classList.toggle("on",on);$("mplay").textContent=on?"⏸️":"▶️";$("mplay").setAttribute("aria-label",on?"Tạm dừng":"Phát")}
+bg.onplay=bg.onpause=bgUI;
+bg.onplaying=function(){waiting=false;bgUI()};
+bg.onended=function(){var n=pick(1);if(n<0)return;if(n!==bai)hist.push(bai);load(n);play()};
+bg.onerror=function(){
+  if(bai<0)return;bad[bai]=true;$("mlist").children[bai].disabled=true;
+  toast("Không mở được: "+songName(bai));
+  var n=pick(1);
+  if(n<0){bai=-1;wanted=waiting=false;bg.pause();$("mnow").textContent="Không mở được file nhạc";bgUI();return}
+  load(n);if(wanted)play();
+};
+function bgHold(){if(wanted){held=true;bg.pause()}}
+function bgResume(){if(held){held=false;if(wanted)play()}}
+function musShow(o){$("mus").hidden=!o;$("bgm").setAttribute("aria-expanded",o)}
+function musInit(){
+  $("mlist").innerHTML=SONGS.length?SONGS.map(function(x,n){return '<button data-m="'+n+'">'+esc(songName(n))+'</button>'}).join(""):'<p>Điền nhạc vào mục DANH SÁCH NHẠC NỀN trong code nha ♥</p>';
+  ["mprev","mplay","mnext","mrand"].forEach(function(id){$(id).disabled=!SONGS.length});
+  $("bgm").onclick=function(){musShow($("mus").hidden)};
+  $("mplay").onclick=function(){if(bg.paused)play();else pause()};
+  $("mnext").onclick=function(){go(1)};
+  $("mprev").onclick=function(){go(-1)};
+  $("mrand").onclick=function(){shuffle=!shuffle;this.classList.toggle("on",shuffle);this.setAttribute("aria-pressed",shuffle);toast(shuffle?"Phát ngẫu nhiên 🔀":"Phát theo thứ tự")};
+  $("mlist").onclick=function(e){var b=e.target.closest("[data-m]");if(!b)return;var n=+b.dataset.m;if(bai>=0&&n!==bai)hist.push(bai);load(n);play()};
+  document.addEventListener("click",function(e){if(!e.target.closest("#mus,#bgm"))musShow(false)});
+  /* trình duyệt chặn tự phát -> phát ngay ở lần chạm / bấm phím đầu tiên */
+  ["click","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,function(e){
+    if(!waiting||!wanted||(e.target.closest&&e.target.closest("#mus"))||$("box").querySelector("video,audio"))return;
+    play();
+  },true)});
+  if(SONGS.length){load(Math.random()*SONGS.length|0);play()}
+}
+function media(i){
+  if(!i.video)return ic(i.anh,i.e);
+  return '<video class="im pv" controls autoplay loop playsinline'+(i.nhac?' muted':'')+(i.anh&&!isVid(i.anh)?' poster="'+esc(i.anh)+'"':'')+' src="'+esc(i.video)+'" data-e="'+i.e+'"></video>';
+}
+function openItem(n){var i=IT[n],u=(i.link||"").trim();
+  $("box").classList.toggle("wide",!!i.video);
+  $("box").innerHTML='<div class="th'+(i.video?' vd':'')+'" style="background:'+i.g+'">'+media(i)+'</div><h3>'+esc(i.t)+'</h3><p>'+esc(i.d)+(i.video?'':'<br><small>Chưa có video demo</small>')+'</p>'+(i.nhac?'<audio controls autoplay loop src="'+esc(i.nhac)+'" data-n="1"></audio>':'')+'<div class="acts"><button class="go" id="cl">Đóng</button>'+(u&&u!=="#"?'<button class="btn" id="gt">Mở thôi!</button>':'')+'</div>';
+  $("modal").classList.add("open");if(i.nhac||i.video)bgHold();playMuted();
+  /* gọi play() ngay trong cú bấm để điện thoại cho phát tiếng */
+  $("box").querySelectorAll("audio,video:not([muted])").forEach(function(m){var p=m.play();if(p)p.catch(function(){})});
+  $("cl").onclick=closeM;if($("gt"))$("gt").onclick=function(){closeM();window.open(u,"_blank","noopener")};
+}
+$("seg").onclick=function(e){var b=e.target.closest("button");if(!b)return;st.seg=b.dataset.s;[].forEach.call($("seg").children,function(x){x.classList.toggle("on",x===b)});render()};
+$("chips").onclick=function(e){var b=e.target.closest("button");if(!b)return;st.cat=b.dataset.c;render()};
+$("q").oninput=function(e){st.q=e.target.value;render()};
+$("grid").onclick=function(e){
+  var f=e.target.closest("[data-f]");
+  if(f){var n=+f.dataset.f,p=fav.indexOf(n);if(p<0){fav.push(n);toast("Đã lưu vào yêu thích ♥")}else{fav.splice(p,1);toast("Đã bỏ khỏi yêu thích")}try{localStorage.setItem("lv-fav",JSON.stringify(fav))}catch(x){}render();return}
+  var o=e.target.closest("[data-o]");if(o)openItem(+o.dataset.o);
+};
+var AVATAR=ANH.daidien;
+var PH="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#ffc2d9"/><circle cx="50" cy="40" r="19" fill="#fff"/><path d="M14 100a36 36 0 0 1 72 0z" fill="#fff"/></svg>');
+var NAME="Orin",BIO="Xin chào! Cảm ơn bạn đã ghé thăm shop Orin ♥";
+var CT=[["💬","Zalo","0362227656",""],["📧","Email","hungvuninh2k8@gmail.com",""],["🎵","TikTok","@orin_hoc_it",""],["📘","Facebook","Nguyễn Hưng (orin)",""]];
+document.querySelectorAll(".av").forEach(function(i){
+  if(AVATAR&&isVid(AVATAR)){var v=document.createElement("video");v.className=i.className;v.muted=v.autoplay=v.loop=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.src=AVATAR;i.replaceWith(v)}
+  else i.src=AVATAR||PH});
+function openContact(){
+  $("box").classList.remove("wide");
+  $("box").innerHTML=(isVid(AVATAR)?'<video class="pf" autoplay muted loop playsinline src="'+esc(AVATAR)+'"></video>':'<img class="pf" src="'+esc(AVATAR||PH)+'" alt="">')+'<h3>'+esc(NAME)+'</h3><p>'+esc(BIO)+'</p><div class="cl">'+CT.map(function(c,n){var a=c[3]?'<a href="'+esc(c[3])+'" target="_blank" rel="noopener">':'<div>',z=c[3]?'</a>':'</div>';return a+'<span style="font-size:24px">'+ic(ANH.lienhe[n],c[0])+'</span><span><b>'+c[1]+'</b><small>'+esc(c[2])+'</small></span>'+z}).join("")+'</div><div class="acts"><button class="go" id="cl">Đóng</button></div>';
+  $("modal").classList.add("open");playMuted();$("cl").onclick=closeM;
+}
+$("avb").onclick=openContact;$("ct").onclick=openContact;
+$("modal").onclick=function(e){if(e.target===$("modal"))closeM()};
+$("mn").onclick=function(){var o=$("bar").classList.toggle("open");this.textContent=o?"✕":"☰"};
+$("nav").onclick=function(e){if(e.target.closest("a")){$("bar").classList.remove("open");$("mn").textContent="☰"}};
+window.addEventListener("scroll",function(){$("top").classList.toggle("on",window.scrollY>600)},{passive:true});
+function setTheme(t){R.setAttribute("data-theme",t);$("theme").textContent=t==="dark"?"☀️":"🌙";try{localStorage.setItem("lv-theme",t)}catch(e){}}
+var sv=null;try{sv=localStorage.getItem("lv-theme")}catch(e){}
+setTheme(sv==="dark"?"dark":"light");
+$("theme").onclick=function(){setTheme(R.getAttribute("data-theme")==="dark"?"light":"dark")};
+
+document.addEventListener("contextmenu",function(e){e.preventDefault()});
+["copy","cut","selectstart","dragstart"].forEach(function(n){document.addEventListener(n,function(e){var t=e.target&&e.target.tagName;if(n==="selectstart"&&(t==="INPUT"||t==="TEXTAREA"))return;e.preventDefault()})});
+document.addEventListener("keydown",function(e){
+  var m=e.ctrlKey||e.metaKey,c=e.code,t=document.activeElement.tagName;
+  if(c==="F12"||(m&&(e.shiftKey||e.altKey)&&(c==="KeyI"||c==="KeyJ"||c==="KeyC"))||(m&&c==="KeyU")){e.preventDefault();e.stopPropagation();return}
+  if(e.key==="Escape"){closeM();musShow(false)}
+  if(e.key==="/"&&t!=="INPUT"&&t!=="TEXTAREA"&&t!=="SELECT"){e.preventDefault();$("q").focus()}
+},true);
+
+var rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!rm){
+  document.addEventListener("click",function(e){var h=document.createElement("span");h.className="pop";h.textContent="♥";h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.appendChild(h);setTimeout(function(){h.remove()},900)});
+  if(window.matchMedia("(hover:hover)").matches){
+    var G=["♥","✦","✿","⋆","♡","✧"],CL=["#ff7aa8","#a78bfa","#4fb8e0","#ff9a6c","#3fb585"],lx=-99,ly=-99,tx=0,ty=0,cx=0,cy=0,cur=document.createElement("div");
+    cur.className="cur";document.body.appendChild(cur);
+    document.addEventListener("pointermove",function(e){
+      if(e.pointerType==="touch")return;
+      tx=e.clientX;ty=e.clientY;cur.classList.add("on");
+      if(Math.hypot(tx-lx,ty-ly)<28)return;
+      lx=tx;ly=ty;
+      var s=document.createElement("span");s.className="tr";s.textContent=G[Math.random()*G.length|0];
+      s.style.cssText="left:"+tx+"px;top:"+ty+"px;color:"+CL[Math.random()*CL.length|0]+";font-size:"+(12+Math.random()*10|0)+"px;--dx:"+((Math.random()*40-20)|0)+"px";
+      document.body.appendChild(s);setTimeout(function(){s.remove()},800)});
+    R.addEventListener("mouseleave",function(){cur.classList.remove("on")});
+    (function f(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform="translate("+cx+"px,"+cy+"px)";requestAnimationFrame(f)})();
+  }
+}
+[[".art i",ANH.vong],[".step div",ANH.buoc]].forEach(function(p){
+  document.querySelectorAll(p[0]).forEach(function(el,n){if(p[1][n])el.innerHTML=ic(p[1][n],el.textContent)});
+});
+/* số món và nút lọc Web/App tự cập nhật theo sản phẩm đang hiện */
+$("sl").textContent="🎁 "+IT.filter(has).length+" món quà";
+[].forEach.call($("seg").children,function(b){var k=b.dataset.s;b.hidden=k!=="all"&&!IT.some(function(i){return has(i)&&i.k===k})});
+render();
+playMuted();
+musInit();
+</script>
+</body>
+</html>
